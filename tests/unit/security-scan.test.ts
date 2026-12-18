@@ -125,7 +125,8 @@ describe('varredura de segurança do código-fonte', () => {
 // SEC-12: o que vai para produção é o dist/, não só o código-fonte. Roda quando há um build.
 const dist = join(root, 'dist');
 describe.runIf(existsSync(join(dist, 'index.html')))('varredura de segurança do build (dist/)', () => {
-  const built = files(dist, ['.html', '.js', '.css', '.webmanifest']);
+  // describe.runIf ainda executa este corpo na coleta: sem build, a lista fica vazia.
+  const built = existsSync(dist) ? files(dist, ['.html', '.js', '.css', '.webmanifest']) : [];
 
   it('dist/index.html traz a CSP endurecida em <meta>', () => {
     const html = readFileSync(join(dist, 'index.html'), 'utf8');
