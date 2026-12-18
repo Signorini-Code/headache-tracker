@@ -1,0 +1,1224 @@
+/* ------------------------------------------------------------------ botões */
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  min-height: 52px;
+  padding: 0 var(--space-5);
+  border: 0;
+  border-radius: var(--radius-control);
+  font-size: var(--fs-body);
+  font-weight: 650;
+  line-height: 1.2;
+  text-align: center;
+  transition: transform 120ms var(--ease-out), background-color var(--dur);
+}
+
+.btn:active:not(:disabled) {
+  transform: scale(0.98);
+}
+
+.btn:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+.btn-block {
+  display: flex;
+  width: 100%;
+}
+
+.btn-small {
+  min-height: 44px;
+  padding: 0 var(--space-4);
+  font-size: var(--fs-small);
+}
+
+.btn-lamp {
+  background: var(--lamp);
+  color: var(--lamp-ink);
+}
+
+.btn-quiet {
+  background: var(--wall-strong);
+  color: var(--ink);
+}
+
+.btn-danger {
+  background: var(--danger);
+  color: var(--room);
+}
+
+.btn-danger-quiet {
+  background: var(--danger-wall);
+  color: var(--danger);
+}
+
+.btn-text {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  min-height: var(--tap);
+  padding: 0 var(--space-2);
+  margin: 0 calc(-1 * var(--space-2));
+  border: 0;
+  background: none;
+  color: var(--ink-soft);
+  font-size: var(--fs-body);
+  font-weight: 500;
+}
+
+.btn-text-strong {
+  color: var(--action-ink);
+  font-weight: 700;
+}
+
+.btn-text:disabled {
+  opacity: 0.5;
+}
+
+/* Alvo de toque de 44px sem mudar a aparência de link (UX-17). */
+.link-btn {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--ink);
+  font-weight: 650;
+  text-decoration: underline;
+  text-decoration-color: var(--lamp);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 3px;
+}
+
+.icon-btn {
+  display: inline-grid;
+  place-items: center;
+  width: var(--tap);
+  height: var(--tap);
+  flex: none;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  color: var(--ink-soft);
+}
+
+.icon-btn:disabled {
+  opacity: 0.3;
+}
+
+.inline-icon {
+  display: inline-block;
+  vertical-align: -3px;
+}
+
+.stack {
+  display: grid;
+  gap: var(--space-3);
+}
+
+.section-gap {
+  margin-top: var(--space-4);
+}
+
+/* ------------------------------------------------------------------ chips */
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.chip {
+  min-height: 44px;
+  padding: 0 var(--space-4);
+  border: 1.5px solid var(--edge);
+  border-radius: var(--radius-pill);
+  background: transparent;
+  color: var(--ink);
+  font-size: var(--fs-small);
+  font-weight: 560;
+  transition: background-color var(--dur), border-color var(--dur), color var(--dur);
+}
+
+.chip[aria-pressed='true'] {
+  background: var(--lamp);
+  border-color: var(--action-ink); /* no claro, a borda escura marca o estado (5,75:1) */
+  color: var(--lamp-ink);
+  font-weight: 700;
+}
+
+.chips-compact .chip {
+  padding: 0 var(--space-3);
+}
+
+/* ------------------------------------------------------------------ campos */
+
+.field {
+  display: grid;
+  gap: 6px;
+  margin-top: var(--space-4);
+}
+
+.field:first-child {
+  margin-top: 0;
+}
+
+.field-label {
+  font-size: var(--fs-small);
+  font-weight: 600;
+  color: var(--ink-soft);
+}
+
+.field-hint {
+  font-size: var(--fs-caption);
+  color: var(--ink-faint);
+}
+
+.field-error {
+  margin-top: var(--space-2);
+  color: var(--danger);
+  font-size: var(--fs-small);
+  font-weight: 600;
+}
+
+.input {
+  width: 100%;
+  min-height: 50px;
+  padding: 12px 14px;
+  border: 1.5px solid var(--edge);
+  border-radius: var(--radius-control);
+  background: var(--room);
+  color: var(--ink);
+  font-size: 1.0625rem; /* ≥ 16px evita zoom no iOS */
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+.input:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 0;
+  border-color: transparent;
+}
+
+.input[type='date'],
+.input[type='time'] {
+  min-width: 0;
+  font-variant-numeric: tabular-nums;
+}
+
+.input::-webkit-date-and-time-value {
+  text-align: left;
+}
+
+.textarea {
+  min-height: 96px;
+  resize: vertical;
+  line-height: 1.4;
+}
+
+.input::placeholder {
+  color: var(--ink-faint);
+}
+
+.row-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-3);
+  margin-top: var(--space-3);
+}
+
+.row-2 > .field {
+  margin-top: 0;
+}
+
+@media (max-width: 359px) {
+  .row-2-wide {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* stepper */
+
+.stepper {
+  display: grid;
+  grid-template-columns: 48px 1fr 48px;
+  align-items: center;
+  min-height: 50px;
+  border: 1.5px solid var(--edge);
+  border-radius: var(--radius-control);
+  background: var(--room);
+  overflow: hidden;
+}
+
+.stepper-btn {
+  height: 48px;
+  border: 0;
+  background: none;
+  color: var(--ink);
+  font-size: 1.5rem;
+  line-height: 1;
+}
+
+.stepper-btn:disabled {
+  color: var(--ink-faint);
+  opacity: 0.5;
+}
+
+.stepper-value {
+  text-align: center;
+  font-size: var(--fs-small);
+  font-weight: 650;
+}
+
+/* ------------------------------------------------------------------ régua de dor */
+
+.scale:not([data-i]) {
+  --ic: var(--ink-faint);
+}
+
+.scale-readout {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-3);
+  min-height: 80px;
+}
+
+.scale-number {
+  min-width: 1.3ch;
+  font-size: var(--fs-display);
+  line-height: 1;
+  font-weight: 300;
+  letter-spacing: -0.03em;
+  color: var(--ink);
+  font-variant-numeric: proportional-nums;
+}
+
+.scale-number::after {
+  content: '';
+  display: block;
+  height: 4px;
+  margin-top: 6px;
+  border-radius: 2px;
+  background: var(--ic);
+  transition: background-color var(--dur);
+}
+
+.scale-word {
+  font-size: var(--fs-heading);
+  font-weight: 650;
+  color: var(--ink);
+}
+
+/* Sem valor escolhido: só o convite, sem número nem palavra (UX-28). */
+.scale-prompt {
+  align-self: center;
+  font-size: var(--fs-body);
+  font-weight: 600;
+  color: var(--ink-soft);
+}
+
+.scale-track {
+  display: grid;
+  grid-template-columns: repeat(11, 1fr);
+  grid-template-rows: 54px auto;
+  column-gap: 3px;
+  row-gap: 6px;
+  align-items: end;
+  margin-top: var(--space-3);
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-user-select: none;
+  cursor: pointer;
+  border-radius: 10px;
+}
+
+.scale-track:focus-visible {
+  outline-offset: 6px;
+}
+
+/*
+ * Segmento apagado: cor do nível misturada ao fundo, com contorno --edge (>= 3:1 contra o fundo),
+ * em vez de opacidade, para que os números abaixo não fiquem apagados junto (UX-02).
+ */
+.scale-seg {
+  height: 40px;
+  border-radius: 6px;
+  background: var(--wall-strong);
+  background: color-mix(in srgb, var(--ic) 30%, var(--room));
+  box-shadow: inset 0 0 0 1px var(--edge);
+  transition: background-color 160ms, height 160ms var(--ease-out);
+}
+
+.scale-seg.is-lit {
+  background: var(--ic);
+  box-shadow: none;
+}
+
+.scale-seg.is-current {
+  height: 54px;
+  box-shadow: 0 0 0 2px var(--room), 0 0 0 4px var(--ic);
+}
+
+/* Números fora dos segmentos, com cor própria (>= 4.5:1 contra o fundo). */
+.scale-tick {
+  text-align: center;
+  font-size: var(--fs-caption);
+  font-weight: 600;
+  line-height: 16px;
+  color: var(--ink-soft);
+}
+
+.scale-tick.is-current {
+  color: var(--ink);
+  font-weight: 800;
+}
+
+.scale-ends {
+  display: flex;
+  justify-content: space-between;
+  margin-top: var(--space-2);
+}
+
+.scale.is-invalid .scale-track {
+  outline: 2px solid var(--danger);
+  outline-offset: 6px;
+}
+
+/* ------------------------------------------------------------------ badge de intensidade */
+
+.ibadge {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: var(--ic);
+  color: var(--ic-ink);
+  font-size: var(--fs-body);
+  font-weight: 800;
+}
+
+.ibadge-lg {
+  width: 64px;
+  height: 64px;
+  font-size: 1.75rem;
+  font-weight: 750;
+}
+
+/* ------------------------------------------------------------------ disclosure */
+
+.disclosures {
+  border-radius: var(--radius-group);
+  background: var(--wall);
+  overflow: hidden;
+}
+
+.disclosure + .disclosure {
+  border-top: 1px solid var(--seam);
+}
+
+.disclosure-h {
+  margin: 0;
+  font-size: inherit;
+  font-weight: inherit;
+}
+
+.disclosure-btn {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  width: 100%;
+  min-height: 58px;
+  padding: var(--space-3) var(--space-4);
+  border: 0;
+  background: none;
+  text-align: left;
+}
+
+.disclosure-title {
+  flex: 1;
+  font-weight: 650;
+}
+
+.disclosure-summary {
+  max-width: 45%;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  color: var(--ink-soft);
+  font-size: var(--fs-small);
+}
+
+.disclosure-summary.is-empty {
+  color: var(--ink-faint);
+}
+
+.disclosure-chev {
+  flex: none;
+  color: var(--ink-faint);
+  transition: transform var(--dur) var(--ease-out);
+}
+
+.disclosure.is-open .disclosure-chev {
+  transform: rotate(90deg);
+}
+
+.disclosure-panel {
+  padding: var(--space-1) var(--space-4) var(--space-5);
+}
+
+/* ------------------------------------------------------------------ grupos (linhas estilo iOS) */
+
+.group {
+  border-radius: var(--radius-group);
+  background: var(--wall);
+  overflow: hidden;
+}
+
+/*
+ * Grupos com cantos arredondados cortam o que passa da borda (overflow: hidden). O anel de foco
+ * das linhas fica para dentro, senão só um traço dele aparece (UX-10).
+ */
+.group :focus-visible,
+.disclosure-btn:focus-visible {
+  outline-offset: -3px;
+}
+
+.group > * + *,
+.group > li + li {
+  border-top: 1px solid var(--seam);
+}
+
+.kv {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-4);
+  min-height: 52px;
+  padding: 14px var(--space-4);
+}
+
+.kv dt {
+  color: var(--ink-soft);
+  font-size: var(--fs-small);
+  flex: none;
+  max-width: 50%;
+}
+
+.kv dd {
+  margin: 0;
+  text-align: right;
+  font-weight: 600;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 2px;
+  overflow-wrap: anywhere;
+  /* Sem isto o valor não encolhe dentro da linha flex e é cortado na borda direita. */
+  min-width: 0;
+}
+
+.kv-note {
+  color: var(--ink-soft);
+  font-size: var(--fs-caption);
+  font-weight: 500;
+}
+
+.kv-multi {
+  display: block;
+}
+
+.kv-multi dd {
+  margin-top: var(--space-1);
+  text-align: left;
+  align-items: flex-start;
+  white-space: pre-wrap;
+  font-weight: 500;
+}
+
+/* linha de episódio */
+
+.ep-row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  min-height: 68px;
+  padding: var(--space-3) var(--space-3) var(--space-3) var(--space-4);
+  color: inherit;
+  text-decoration: none;
+  position: relative;
+}
+
+.ep-row:active {
+  background: var(--wall-strong);
+}
+
+.ep-row-solo {
+  border-radius: var(--radius-group);
+  background: var(--wall);
+}
+
+.ep-bar {
+  align-self: stretch;
+  width: 4px;
+  flex: none;
+  border-radius: 2px;
+  background: var(--ic);
+}
+
+.ep-main {
+  display: grid;
+  gap: 2px;
+  flex: 1;
+  min-width: 0;
+}
+
+.ep-date {
+  font-weight: 650;
+}
+
+.ep-time {
+  white-space: nowrap;
+  color: var(--ink-soft);
+  font-weight: 500;
+  margin-left: 4px;
+}
+
+.ep-meta {
+  color: var(--ink-soft);
+  font-size: var(--fs-small);
+}
+
+.ep-chev {
+  color: var(--ink-faint);
+  flex: none;
+}
+
+/* ------------------------------------------------------------------ segmentado */
+
+.segmented {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 1fr;
+  gap: 2px;
+  padding: 3px;
+  border-radius: 14px;
+  background: var(--wall);
+}
+
+.segment {
+  min-height: 44px;
+  border: 0;
+  border-radius: 11px;
+  background: none;
+  color: var(--ink-soft);
+  font-size: var(--fs-small);
+  font-weight: 600;
+}
+
+/* Selecionado com a mesma luz dos chips (UX-27). */
+.segment[aria-checked='true'] {
+  background: var(--lamp);
+  color: var(--lamp-ink);
+  font-weight: 700;
+  box-shadow: inset 0 0 0 1.5px var(--action-ink);
+}
+
+/* ------------------------------------------------------------------ pílulas de filtro */
+
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin-top: var(--space-5);
+}
+
+.pill {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  padding: 0 var(--space-4);
+  border: 1.5px solid var(--edge);
+  border-radius: var(--radius-pill);
+  background: transparent;
+  color: var(--ink);
+  font-size: var(--fs-small);
+  font-weight: 600;
+}
+
+.pill-active {
+  background: var(--lamp);
+  border-color: var(--action-ink);
+  color: var(--lamp-ink);
+}
+
+.pill-select {
+  padding: 0;
+}
+
+.pill-select select {
+  min-height: 44px;
+  padding: 0 34px 0 var(--space-4);
+  border: 0;
+  border-radius: var(--radius-pill);
+  background: transparent;
+  color: inherit;
+  font-size: 1rem;
+  font-weight: 600;
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+.pill-select::after {
+  content: '';
+  position: absolute;
+  right: 15px;
+  top: 50%;
+  width: 7px;
+  height: 7px;
+  margin-top: -6px;
+  border-right: 2px solid currentColor;
+  border-bottom: 2px solid currentColor;
+  transform: rotate(45deg);
+  pointer-events: none;
+  opacity: 0.7;
+}
+
+.pill-select select:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}
+
+/* ------------------------------------------------------------------ diálogo */
+
+.dialog {
+  width: min(92vw, 420px);
+  max-width: 420px;
+  padding: 0;
+  border: 0;
+  border-radius: 22px;
+  background: var(--wall);
+  color: var(--ink);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.4);
+}
+
+.dialog::backdrop {
+  background: rgba(8, 16, 13, 0.62);
+}
+
+.dialog[open] {
+  animation: dialog-in 200ms var(--ease-out);
+}
+
+@keyframes dialog-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.98);
+  }
+}
+
+.dialog-body {
+  padding: var(--space-6) var(--space-5) var(--space-5);
+}
+
+.dialog-title {
+  font-size: var(--fs-heading);
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+.dialog-text {
+  margin-top: var(--space-3);
+  color: var(--ink-soft);
+}
+
+.dialog-text p + p,
+.dialog-text p + .field {
+  margin-top: var(--space-3);
+}
+
+.dialog-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-3);
+  margin-top: var(--space-6);
+}
+
+/* ------------------------------------------------------------------ toast e avisos */
+
+.toast-region {
+  position: fixed;
+  z-index: 40;
+  left: 0;
+  right: 0;
+  bottom: calc(var(--tabbar-h) + var(--safe-bottom) + var(--space-4));
+  display: flex;
+  justify-content: center;
+  padding: 0 var(--space-4);
+  pointer-events: none;
+}
+
+/* Acima da barra fixa "Salvar crise" do formulário (52px + respiros). */
+.app-form ~ .toast-region {
+  bottom: calc(var(--safe-bottom) + 88px);
+}
+
+.toast {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  max-width: 480px;
+  padding: 14px 18px;
+  border-radius: 16px;
+  /* UX-20: superfície escura no tema escuro (sem placa clara logo depois de salvar). */
+  background: var(--wall-strong);
+  border: 1px solid var(--edge);
+  color: var(--ink);
+  font-weight: 650;
+  font-size: var(--fs-small);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+  pointer-events: auto;
+  animation: toast-in 260ms var(--ease-out);
+}
+
+.toast svg {
+  flex: none;
+  color: var(--action-ink);
+}
+
+.toast-error {
+  background: var(--danger-wall);
+  border-color: var(--danger);
+  color: var(--danger);
+}
+
+@keyframes toast-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+}
+
+.notice {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-3);
+  margin-top: var(--space-6);
+  padding: var(--space-4);
+  border-radius: var(--radius-group);
+  border: 1.5px solid var(--seam);
+  color: var(--ink);
+  text-decoration: none;
+  font-size: var(--fs-small);
+}
+
+.notice svg {
+  flex: none;
+  color: var(--lamp);
+}
+
+.notice-static {
+  display: block;
+  margin-top: var(--space-3);
+}
+
+.update-banner {
+  position: fixed;
+  z-index: 50;
+  left: var(--space-3);
+  right: var(--space-3);
+  top: calc(var(--safe-top) + var(--space-3));
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  max-width: 520px;
+  margin: 0 auto;
+  padding: var(--space-2) var(--space-2) var(--space-2) var(--space-4);
+  border-radius: 18px;
+  background: var(--wall-strong);
+  border: 1px solid var(--seam);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.3);
+  font-weight: 600;
+  font-size: var(--fs-small);
+}
+
+.update-banner span {
+  flex: 1;
+}
+
+.privacy-line {
+  display: flex;
+  gap: var(--space-3);
+  align-items: flex-start;
+}
+
+.privacy-line svg {
+  flex: none;
+  margin-top: 2px;
+  color: var(--lamp);
+}
+
+.install-hint {
+  display: flex;
+  gap: var(--space-2);
+  align-items: flex-start;
+  margin-top: var(--space-8);
+  padding: var(--space-4) var(--space-2) var(--space-4) var(--space-4);
+  border-radius: var(--radius-group);
+  background: var(--wall);
+}
+
+.install-title {
+  font-weight: 700;
+  margin-bottom: var(--space-1);
+}
+
+/* ------------------------------------------------------------------ calendário */
+
+.calendar {
+  padding: var(--space-2) var(--space-3) var(--space-3);
+  border-radius: var(--radius-group);
+  background: var(--wall);
+}
+
+.cal-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.cal-title {
+  display: grid;
+  justify-items: center;
+}
+
+.cal-month {
+  font-weight: 700;
+  text-transform: none;
+}
+
+.cal-month::first-letter {
+  text-transform: uppercase;
+}
+
+.cal-row {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+}
+
+.cal-wd {
+  text-align: center;
+  padding: var(--space-2) 0 var(--space-1);
+}
+
+.cal-cell {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1;
+  min-height: 40px;
+}
+
+.cal-day {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: min(44px, 100%);
+  aspect-ratio: 1;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  color: var(--ink-soft);
+  font-size: var(--fs-small);
+  font-weight: 500;
+}
+
+.cal-day:disabled {
+  cursor: default;
+  opacity: 1;
+}
+
+.cal-day.has-ep {
+  background: var(--ic);
+  color: var(--ic-ink);
+  font-weight: 800;
+  box-shadow: inset 0 0 0 1.5px var(--mark-edge);
+}
+
+.cal-day.is-today:not(.has-ep) {
+  color: var(--ink);
+  font-weight: 800;
+  box-shadow: inset 0 0 0 1.5px var(--ink-faint);
+}
+
+.cal-day.is-today.has-ep {
+  box-shadow: 0 0 0 2px var(--wall), 0 0 0 3.5px var(--ink-faint);
+}
+
+.cal-day.is-sel {
+  box-shadow: 0 0 0 2px var(--wall), 0 0 0 4.5px var(--ink);
+}
+
+.cal-day.is-today.is-sel {
+  box-shadow: 0 0 0 2px var(--wall), 0 0 0 4.5px var(--ink);
+}
+
+.cal-legend {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin-top: var(--space-2);
+  padding: 0 var(--space-1);
+}
+
+.cal-legend-swatches {
+  display: inline-flex;
+  flex: none;
+  gap: 2px;
+}
+
+.cal-legend-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--ic);
+  box-shadow: inset 0 0 0 1px var(--mark-edge);
+}
+
+.cal-multi {
+  position: absolute;
+  right: 2px;
+  top: 2px;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--ink);
+  box-shadow: 0 0 0 2px var(--wall);
+}
+
+/* ------------------------------------------------------------------ gráficos */
+
+.chart,
+.daystrip,
+.weekdays {
+  margin: 0;
+}
+
+/* Legenda fora do desenho (a média não fica escondida atrás dos pontos, UX-21). */
+.chart-legend {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin-top: var(--space-2);
+}
+
+.legend-dash {
+  width: 22px;
+  height: 0;
+  border-top: 1.5px dashed var(--ink-soft);
+}
+
+/* Botão dentro da leitura do gráfico com alvo de toque de 44px (UX-14/UX-17). */
+.link-btn-tap {
+  padding: 0 var(--space-2);
+  margin: -12px 0;
+}
+
+.readout {
+  min-height: 1.45em;
+  margin-bottom: var(--space-2);
+  font-size: var(--fs-small);
+}
+
+.scrub {
+  touch-action: pan-y;
+  cursor: crosshair;
+  border-radius: 6px;
+}
+
+.scrub svg {
+  overflow: visible;
+}
+
+.daystrip .cell {
+  fill: var(--ic);
+  stroke: var(--mark-edge);
+  stroke-width: 1.5px;
+}
+
+.daystrip .cell-empty {
+  fill: var(--seam);
+}
+
+.daystrip .cell.is-sel {
+  stroke: var(--ink);
+  stroke-width: 2px;
+}
+
+.axis-ends {
+  display: flex;
+  justify-content: space-between;
+  margin-top: var(--space-2);
+}
+
+.chart .grid {
+  stroke: var(--seam);
+  stroke-width: 1;
+}
+
+.chart .tick {
+  fill: var(--ink-faint);
+  font-size: 12px;
+  font-family: var(--font);
+  font-variant-numeric: tabular-nums;
+}
+
+.chart .ref-line {
+  stroke: var(--ink-soft);
+  stroke-width: 1.5;
+  stroke-dasharray: 6 4;
+}
+
+.chart .ref-label {
+  fill: var(--ink-soft);
+  font-size: 12px;
+  font-weight: 600;
+  font-family: var(--font);
+}
+
+.chart .crosshair {
+  stroke: var(--ink-soft);
+  stroke-width: 1;
+}
+
+.chart .dot {
+  fill: var(--ic);
+  stroke: var(--room);
+  stroke-width: 2;
+}
+
+.chart .dot.is-sel {
+  stroke: var(--ink);
+}
+
+.chart .bar {
+  fill: var(--ink-soft);
+}
+
+.chart .bar.is-sel {
+  fill: var(--lamp);
+}
+
+.weekday-list {
+  display: grid;
+  gap: var(--space-2);
+}
+
+.weekday-row {
+  display: grid;
+  grid-template-columns: 2.6em 1fr 2em;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.weekday-name {
+  color: var(--ink-soft);
+  font-size: var(--fs-small);
+}
+
+.weekday-track {
+  height: 14px;
+  border-radius: 0 4px 4px 0;
+}
+
+.weekday-fill {
+  display: block;
+  height: 100%;
+  min-width: 2px;
+  border-radius: 0 4px 4px 0;
+  background: var(--ink-soft);
+}
+
+.weekday-count {
+  text-align: right;
+  font-weight: 650;
+  font-size: var(--fs-small);
+}
+
+.table-view {
+  margin-top: var(--space-3);
+  font-size: var(--fs-small);
+}
+
+.table-view summary {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--ink-soft);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.table-scroll {
+  max-height: 280px;
+  overflow: auto;
+  border-radius: 12px;
+  background: var(--wall);
+}
+
+.table-view table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.table-view th,
+.table-view td {
+  padding: 10px var(--space-4);
+  text-align: left;
+  border-bottom: 1px solid var(--seam);
+}
+
+.table-view thead th {
+  position: sticky;
+  top: 0;
+  background: var(--wall-strong);
+  color: var(--ink-soft);
+  font-weight: 600;
+}
+
+.table-view tbody th {
+  font-weight: 500;
+}
+
+.table-view td {
+  text-align: right;
+}
+
+.chart .ref-label,
+.chart .tick {
+  paint-order: stroke;
+  stroke: var(--room);
+  stroke-width: 4px;
+  stroke-linejoin: round;
+}
+
+/* Aviso de outra crise em andamento, no topo do formulário. */
+.notice-ongoing {
+  margin-top: var(--space-4);
+  background: var(--wall);
+}
+
+.notice-body {
+  display: grid;
+  gap: var(--space-2);
+  justify-items: start;
+}

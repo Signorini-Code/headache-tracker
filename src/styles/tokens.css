@@ -1,0 +1,174 @@
+/*
+ * Tokens de design — "quarto escuro com uma luminária".
+ * O ambiente é verde-musgo e calmo; a única luz quente é a ação de registrar e a escala
+ * de intensidade. Sem branco puro: quem abre o app pode estar com sensibilidade à luz.
+ */
+:root {
+  --font: 'Atkinson Hyperlegible Next Variable', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+
+  /* Escala tipográfica (px) */
+  --fs-display: 4.25rem; /* número grande da régua */
+  --fs-title: 1.875rem;
+  --fs-heading: 1.25rem;
+  --fs-body: 1.0625rem; /* 17px, corpo padrão do iOS */
+  --fs-small: 0.9375rem;
+  --fs-caption: 0.8125rem;
+
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-10: 40px;
+
+  --radius-group: 18px;
+  --radius-control: 12px;
+  --radius-pill: 999px;
+
+  --tap: 48px; /* alvo de toque mínimo */
+  --tabbar-h: 60px;
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+  --safe-left: env(safe-area-inset-left, 0px);
+  --safe-right: env(safe-area-inset-right, 0px);
+
+  --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --dur: 220ms;
+
+  --lamp: #f2b880;
+  --lamp-ink: #2a1a0c;
+}
+
+/* Escuro (desenho principal) */
+:root,
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  --room: #14261f;
+  --room-veil: rgba(20, 38, 31, 0.86);
+  --wall: #1b3129;
+  --wall-strong: #223b31;
+  --seam: #2b463b; /* só divisores; limites de controles usam --edge */
+  --edge: #608072; /* limites de campos, chips e segmentos: 3,64 sobre room, 3,18 sobre wall */
+  --mark-edge: transparent; /* contorno de marcas de intensidade (só o claro precisa) */
+  --ink: #dce8e0;
+  --ink-soft: #97afa2;
+  --ink-faint: #849c8f; /* 5,38 sobre room, 4,70 sobre wall */
+  --action-ink: #f2b880; /* Salvar/Editar no topo: 9,00 sobre room */
+  --focus: #f2b880;
+  --danger: #f08a7e;
+  --danger-wall: #3a2423;
+  --ok: #9fd4b1;
+  --shadow-sheet: 0 -12px 40px rgba(0, 0, 0, 0.35);
+
+  --i0: #8fa89b;
+  --i1: #e9dfa6;
+  --i2: #ecd48b;
+  --i3: #eec773;
+  --i4: #f0b763;
+  --i5: #f0a35a;
+  --i6: #ee8c55;
+  --i7: #e87556;
+  --i8: #e0605d;
+  --i9: #d6606a;
+  --i10: #be427c;
+  --i-ink-dark: #1d1510;
+  --i-ink-light: #fff5f0;
+}
+
+:root[data-theme='light'] {
+  color-scheme: light;
+  --room: #e6ede8;
+  --room-veil: rgba(230, 237, 232, 0.88);
+  --wall: #f2f6f3;
+  --wall-strong: #e9f0eb;
+  --seam: #c9d8cf;
+  --edge: #6c8579; /* 3,35 sobre room, 3,65 sobre wall */
+  --mark-edge: #6c8579;
+  --ink: #14291f;
+  --ink-soft: #4b675a;
+  --ink-faint: #53695e; /* 4,97 sobre room, 5,42 sobre wall */
+  --action-ink: #8a4a12; /* 5,75 sobre room */
+  --focus: #b0651f;
+  --danger: #b3362b;
+  --danger-wall: #f6e1dd;
+  --ok: #2f6d4c;
+  --shadow-sheet: 0 -12px 40px rgba(20, 41, 31, 0.14);
+
+  --i0: #7f978a;
+  --i1: #d8c464;
+  --i2: #dcb54f;
+  --i3: #dfa441;
+  --i4: #e1923b;
+  --i5: #df7f39;
+  --i6: #da6b39;
+  --i7: #d45f43;
+  --i8: #bf4549;
+  --i9: #a8385a;
+  --i10: #902e67;
+}
+
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme='dark']) {
+    color-scheme: light;
+    --room: #e6ede8;
+    --room-veil: rgba(230, 237, 232, 0.88);
+    --wall: #f2f6f3;
+    --wall-strong: #e9f0eb;
+    --seam: #c9d8cf;
+    --edge: #6c8579; /* 3,35 sobre room, 3,65 sobre wall */
+    --mark-edge: #6c8579;
+    --ink: #14291f;
+    --ink-soft: #4b675a;
+    --ink-faint: #53695e; /* 4,97 sobre room, 5,42 sobre wall */
+    --action-ink: #8a4a12; /* 5,75 sobre room */
+    --focus: #b0651f;
+    --danger: #b3362b;
+    --danger-wall: #f6e1dd;
+    --ok: #2f6d4c;
+    --shadow-sheet: 0 -12px 40px rgba(20, 41, 31, 0.14);
+
+    --i0: #7f978a;
+    --i1: #d8c464;
+    --i2: #dcb54f;
+    --i3: #dfa441;
+    --i4: #e1923b;
+    --i5: #df7f39;
+    --i6: #da6b39;
+    --i7: #d45f43;
+    --i8: #bf4549;
+    --i9: #a8385a;
+    --i10: #902e67;
+  }
+}
+
+/*
+ * Cor de cada nível de intensidade via atributo: <span data-i="7">.
+ * --ic-ink é a cor do número sobre --ic (>= 4,5:1 nos dois temas). No claro, 8–10 usam texto
+ * claro; no escuro, só o 10 (ver o bloco do tema claro abaixo).
+ */
+[data-i='0'] { --ic: var(--i0); --ic-ink: var(--i-ink-dark); }
+[data-i='1'] { --ic: var(--i1); --ic-ink: var(--i-ink-dark); }
+[data-i='2'] { --ic: var(--i2); --ic-ink: var(--i-ink-dark); }
+[data-i='3'] { --ic: var(--i3); --ic-ink: var(--i-ink-dark); }
+[data-i='4'] { --ic: var(--i4); --ic-ink: var(--i-ink-dark); }
+[data-i='5'] { --ic: var(--i5); --ic-ink: var(--i-ink-dark); }
+[data-i='6'] { --ic: var(--i6); --ic-ink: var(--i-ink-dark); }
+[data-i='7'] { --ic: var(--i7); --ic-ink: var(--i-ink-dark); }
+[data-i='8'] { --ic: var(--i8); --ic-ink: var(--i-ink-dark); }
+[data-i='9'] { --ic: var(--i9); --ic-ink: var(--i-ink-dark); }
+[data-i='10'] { --ic: var(--i10); --ic-ink: var(--i-ink-light); }
+
+/* Tema claro: os níveis 8 e 9 são escuros o bastante para texto claro (4,70 e 5,79:1). */
+:root[data-theme='light'] [data-i='8'],
+:root[data-theme='light'] [data-i='9'] {
+  --ic-ink: var(--i-ink-light);
+}
+
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme='dark']) [data-i='8'],
+  :root:not([data-theme='dark']) [data-i='9'] {
+    --ic-ink: var(--i-ink-light);
+  }
+}
