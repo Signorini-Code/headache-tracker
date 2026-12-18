@@ -1,0 +1,61 @@
+# Publica o app no GitHub Pages a cada push na branch main.
+# Só roda depois que o repositório for enviado ao GitHub e o Pages estiver configurado com
+# "Source: GitHub Actions" (Settings → Pages). Nada aqui envia dados de usuários: o build é estático.
+#
+# Segurança (SEC-03):
+# - O topo só concede leitura. `pages: write` e `id-token: write` ficam apenas no job `deploy`,
+#   que não executa código de dependências; o job `build` (que roda `npm ci`) não pode publicar.
+# - `persist-credentials: false`: o token do checkout não fica gravado no .git do runner.
+# - As actions ainda estão fixadas por tag de versão (@v4/@v3). Para fixar por SHA, troque cada
+#   `uses:` pelo SHA completo do commit da release, com a versão em comentário, por exemplo:
+#     uses: actions/checkout@<sha-de-40-caracteres> # v4.x.y
+#   Copie o SHA da página de releases de cada action (não use SHAs de terceiros). O Dependabot
+#   (.github/dependabot.yml) mantém tags e SHAs atualizados.
+# - No GitHub, recomenda-se: 2FA, proteção da branch main, ambiente github-pages restrito à main
+#   e secret scanning com push protection.
+name: Deploy to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm test
+      - run: npm run build
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

@@ -1,0 +1,38 @@
+# Dependências e build
+node_modules/
+dist/
+*.tsbuildinfo
+
+# Relatórios e artefatos de teste
+test-results/
+playwright-report/
+blob-report/
+coverage/
+.vitest/
+
+# Segredos e configuração local (nunca versionar)
+.env
+.env.*
+*.pem
+*.key
+
+# Backups pessoais de dados de saúde (NUNCA versionar)
+headache-tracker-backup-*.json
+*.backup.json
+
+# Sistema / editor
+.DS_Store
+Thumbs.db
+desktop.ini
+*.log
+*.tmp
+.vscode/*
+!.vscode/extensions.json
+.idea/
+
+# SEC-07: tokens de registro npm, configuração local do Claude Code, capturas de rede
+# (podem conter dados de saúde) e pastas de backups com outros nomes
+.npmrc
+.claude/settings.local.json
+*.har
+backups/
