@@ -44,7 +44,7 @@ jobs:
       # Build antes dos testes: a varredura de segurança também confere o dist/.
       - run: npm run build
       - run: npm test
-      - uses: actions/upload-pages-artifact@v3
+      - uses: actions/upload-pages-artifact@v5
         with:
           path: dist
 
